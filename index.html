@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Insta Downloader 🚀</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.container {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background: #22c55e;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+a {
+    color: #38bdf8;
+    display: block;
+    margin-top: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Instagram Reel Downloader</h2>
+    
+    <input id="url" placeholder="Paste Instagram URL"><br>
+    <button onclick="download()">Download</button>
+
+    <p id="status"></p>
+    <div id="result"></div>
+</div>
+
+<script>
+async function download() {
+    const url = document.getElementById("url").value;
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    status.innerText = "Processing...";
+    result.innerHTML = "";
+
+    try {
+        const res = await fetch("https://YOUR-BACKEND-URL/download", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ url })
+        });
+
+        const data = await res.json();
+
+        if (data.status === "success") {
+            status.innerText = "✅ Ready!";
+            result.innerHTML = `<a href="${data.download_url}" target="_blank">⬇ Download Video</a>`;
+        } else {
+            status.innerText = "❌ Error";
+            result.innerText = data.message;
+        }
+
+    } catch (err) {
+        status.innerText = "⚠ Server Error";
+    }
+}
+</script>
+
+</body>
+</html>
